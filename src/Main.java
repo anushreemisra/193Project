@@ -7,12 +7,12 @@ public class Main {
     // One Scanner for the whole program, so every method can read user input.
     private static Scanner scanner = new Scanner(System.in);
 
-    // All of the user's entries are stored while the program runs.
-    // Later, I'll add disk storage (will store in a file to keep
-    // it there between runs.)
-    private static ArrayList<DrinkEntry> entries = new ArrayList<>();
+    // All of the user's entries, kept in memory while the program runs.
+    // They're loaded from library.json at the start and saved after every change.
+    private static ArrayList<DrinkEntry> entries;
 
     public static void main(String[] args) {
+        entries = LibraryStorage.load();
         boolean running = true;
 
         while (running) {
@@ -65,6 +65,7 @@ public class Main {
         String review = readLine("Review: ");
 
         entries.add(new DrinkEntry(name, type, rating, flavor, review));
+        LibraryStorage.save(entries);
         System.out.println("Added " + name + "!");
         
         switch (rating) {
@@ -129,6 +130,7 @@ public class Main {
 
         // Same spot in the list.
         entries.set(index, new DrinkEntry(name, type, rating, flavor, review));
+        LibraryStorage.save(entries);
         System.out.println("Updated entry " + (index + 1) + ".");
     }
 
@@ -163,6 +165,7 @@ public class Main {
         String answer = readLine("Delete entry " + (index + 1) + "? (y/n): ");
         if (answer.equalsIgnoreCase("y")) {
             entries.remove(index);
+            LibraryStorage.save(entries);
             System.out.println("Deleted entry " + (index + 1) + ".");
         } else {
             System.out.println("Nothing was deleted.");
