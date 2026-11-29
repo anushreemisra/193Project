@@ -115,7 +115,42 @@ public class Main {
     // Each entry's name in the database is its number.
 
     private static void handleEdit() {
-        System.out.println("Edit TBD!");
+        int index = chooseEntry();
+        if (index == -1) {
+            return;
+        }
+
+        System.out.println("Type the new details for this entry.");
+        String name = readLine("Drink name: ");
+        String type = readLine("Drink type (coffee or tea): ");
+        int rating = readRating();
+        String flavor = readLine("Flavor overview: ");
+        String review = readLine("Review: ");
+
+        // Same spot in the list.
+        entries.set(index, new DrinkEntry(name, type, rating, flavor, review));
+        System.out.println("Updated entry " + (index + 1) + ".");
+    }
+
+    // Shows the entries, asks for a number, and returns that entry's position in the list.
+    // Returns -1 if there are no entries or the number isn't valid.
+    private static int chooseEntry() {
+        if (entries.isEmpty()) {
+            System.out.println("No entries yet.");
+            return -1;
+        }
+
+        handleView();
+        String text = readLine("Entry number: ");
+        try {
+            int number = Integer.parseInt(text);
+            if (number >= 1 && number <= entries.size()) {
+                return number - 1;
+            }
+        } catch (NumberFormatException e) {
+        }
+        System.out.println("There's no entry with that number.");
+        return -1;
     }
 
     private static void handleDelete() {
