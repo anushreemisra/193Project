@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
@@ -6,29 +7,33 @@ public class Main {
     // One Scanner for the whole program, so every method can read user input.
     private static Scanner scanner = new Scanner(System.in);
 
+    // All of the user's entries are stored while the program runs.
+    // Later, I'll add disk storage (will store in a file to keep
+    // it there between runs.)
+    private static ArrayList<DrinkEntry> entries = new ArrayList<>();
+
     public static void main(String[] args) {
         boolean running = true;
 
         while (running) {
             printMenu();
 
-            String choice;
             try {
-                choice = scanner.nextLine().trim();
-                // Stop if there is no more input (for example, the user pressed Ctrl+D).
-                // Now prevents the program from crashing.
+                String choice = scanner.nextLine().trim();
+
+                switch (choice) {
+                    case "1" -> handleAdd();
+                    case "2" -> handleView();
+                    case "3" -> handleEdit();
+                    case "4" -> handleDelete();
+                    case "5" -> running = false;
+                    default -> System.out.println("What's brewing? (1 - 5)");
+                }
             } catch (NoSuchElementException e) {
+                // Stop if there is no more input (for example, the user pressed Ctrl+D).
+                // The switch is inside the try too, so running out of input
+                // in the middle of adding an entry is also handled here.
                 break;
-            }
-
-            switch (choice) {
-                case "1" -> handleAdd();
-                case "2" -> handleView();
-                case "3" -> handleEdit();
-                case "4" -> handleDelete();
-                case "5" -> running = false;
-                default -> System.out.println("What's brewing? (1 - 5)");
-
             }
         }
 
@@ -53,12 +58,61 @@ public class Main {
     }
 
     private static void handleAdd() {
-        System.out.println("Add TBD!");
+        String name = readLine("Drink name: ");
+        String type = readLine("Drink type (coffee or tea): ");
+        int rating = readRating();
+        String flavor = readLine("Flavor overview: ");
+        String review = readLine("Review: ");
+
+        entries.add(new DrinkEntry(name, type, rating, flavor, review));
+        System.out.println("Added " + name + "!");
+        
+        switch (rating) {
+            case 5 -> System.out.println("New fave...?!");
+            case 4 -> System.out.println("Sounds good!");
+            case 3 -> System.out.println("We've seen worse.");
+            case 2 -> System.out.println("Nothing special there.");
+            case 1 -> System.out.println("Never again.");
+            default -> System.out.println("Hmmm...");
+            // "Hmmm..." is an impossible easter egg.
+        }
     }
 
     private static void handleView() {
-        System.out.println("View TBD!");
+        if (entries.isEmpty()) {
+            System.out.println("No entries yet.");
+            return;
+        }
+
+        for (int i = 0; i < entries.size(); i++) {
+            System.out.println((i + 1) + ". " + entries.get(i));
+        }
     }
+
+    // Helper method for reading input.
+    private static String readLine(String prompt) {
+        System.out.print(prompt);
+        return scanner.nextLine().trim();
+    }
+
+    // Rating must be 1-5, the conventional scale.
+    private static int readRating() {
+        while (true) {
+            String text = readLine("Rating (1-5): ");
+            try {
+                int rating = Integer.parseInt(text);
+                if (rating >= 1 && rating <= 5) {
+                    return rating;
+                }
+            } catch (NumberFormatException e) {
+                // Doesn't break due to NaNs.
+            }
+            System.out.println("Rate it a whole number from 1 to 5.");
+        }
+    }
+
+    // Number entries starting at 1, so edit and delete ask for a number.
+    // Each entry's name in the database is its number.
 
     private static void handleEdit() {
         System.out.println("Edit TBD!");
