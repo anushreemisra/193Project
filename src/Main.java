@@ -154,6 +154,18 @@ public class Main {
     }
 
     private static void handleDelete() {
-        System.out.println("Delete TBD!");
+        int index = chooseEntry();
+        if (index == -1) {
+            return;
+        }
+
+        // Deleting can't be undone, so ask user to confirm first.
+        String answer = readLine("Delete entry " + (index + 1) + "? (y/n): ");
+        if (answer.equalsIgnoreCase("y")) {
+            entries.remove(index);
+            System.out.println("Deleted entry " + (index + 1) + ".");
+        } else {
+            System.out.println("Nothing was deleted.");
+        }
     }
 }
