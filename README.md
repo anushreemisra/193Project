@@ -29,6 +29,7 @@ The final code follows this diagram.
 Differences from original diagram:
 1. Entries are not saved after viewing.
 2. After adding/editing, changes are saved to JSON before going back to the options menu.
+3. The "later" feature is now added ("search for": scheduled feature.)
 
 ## Tech Stack
 - **Language:** Java 25
