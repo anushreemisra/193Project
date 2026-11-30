@@ -178,4 +178,4 @@ Structure for saving information in `library.json`:
 
 
 ## Demo
-Video walkthrough: *(link coming soon)*
+Video walkthrough[https://youtu.be/LW50n5OgJCk]
