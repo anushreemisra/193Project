@@ -23,10 +23,12 @@ The code is split into three classes:
 - `LibraryStorage.java`: loads and saves the library as JSON using Gson
 
 ### System Diagram
-![System design flowchart](systemdesignpng.1.png)
+![System design](updatedsystemdesign.png)
 
 The final code follows this diagram. 
-The only difference is that viewing entries doesn't save to the file, since viewing doesn't change anything.
+Differences from original diagram:
+1. Entries are not saved after viewing.
+2. After adding/editing, changes are saved to JSON before going back to the options menu.
 
 ## Tech Stack
 - **Language:** Java 25
