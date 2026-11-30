@@ -23,7 +23,7 @@ The code is split into three classes:
 - `LibraryStorage.java`: loads and saves the library as JSON using Gson
 
 ### System Diagram
-![System design](updatedsystemdesign.png)
+![System design](UpdatedSystemDesign.png)
 
 The final code follows this diagram. 
 Differences from original diagram:
