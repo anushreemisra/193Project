@@ -1,4 +1,4 @@
-# Tea & Coffee Library
+# GLUG: Tea & Coffee Library
 
 A command-line "Beli" for tea and coffee: log the drinks you try, rate them, and keep a personal library that you can keep coming back to.
 
